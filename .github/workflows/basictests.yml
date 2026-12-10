@@ -2,9 +2,7 @@ name: Test Bash Script
 
 on:
   push:
-    branches:
-      - main
-      - test
+    branches: [main, test]
 
 jobs:
   lab9-basic-tests:
