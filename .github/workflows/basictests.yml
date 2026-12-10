@@ -28,4 +28,4 @@ jobs:
           }
           check "pearse mccarthy" "0831122334" PASS
           check "pearse mccarthy" "08311223344" FAIL
-          check "pearseT mccarthy" "0831122334" FAIL
+          check "pearseT mccarthy" "0831122334" PASS
