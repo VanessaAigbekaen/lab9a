@@ -1,0 +1,32 @@
+name: Test Bash Script
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Make script executable
+        run: chmod +x validate-data.sh
+
+      - name: Run and verify output
+        run: |
+          check() {
+            OUTPUT=$(bash validate-data.sh "$1" "$2")
+            echo "Script output was: $OUTPUT"
+            if [ "$OUTPUT" = "$3" ]; then
+              echo "Test Passed!"
+            else
+              echo "Test Failed"
+              exit 1
+            fi
+          }
+          check "pearse mccarthy" "0831122334" PASS
+          check "pearse mccarthy" "08311223344" FAIL
+          check "pearseT mccarthy" "0831122334" FAIL
